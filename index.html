@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepak Kumar Singh | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f6fbfb;
+      --card: rgba(255, 255, 255, 0.78);
+      --dark: #23493c;
+      --dark-2: #18382e;
+      --accent: #b8f3f0;
+      --accent-2: #d9fffd;
+      --text: #1b2321;
+      --muted: #5f6f6b;
+      --line: rgba(35, 73, 60, 0.15);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      --radius: 26px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(184,243,240,0.55), transparent 30%),
+        radial-gradient(circle at top right, rgba(35,73,60,0.12), transparent 25%),
+        linear-gradient(180deg, #f9fefe 0%, #eef9f8 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 26px 0 40px;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(35,73,60,0.15);
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .nav a:hover {
+      opacity: 1;
+      color: var(--dark-2);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .hero-left {
+      padding: 22px 4px;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .hero-left:hover {
+      transform: translateX(8px);
+      filter: brightness(1.05);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(35,73,60,0.08);
+      color: var(--dark);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .tag-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dark);
+      box-shadow: 0 0 0 6px rgba(35,73,60,0.12);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 5.6rem);
+      line-height: 0.95;
+      color: var(--dark);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .typing {
+      color: var(--dark-2);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      font-weight: 700;
+      min-height: 28px;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      max-width: 650px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-size: 200% 200%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.35s ease, color 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--dark), #2f6956);
+      color: white;
+      box-shadow: 0 14px 30px rgba(35, 73, 60, 0.22);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--dark);
+      border: 1px solid rgba(35,73,60,0.16);
+      box-shadow: 0 10px 22px rgba(35, 73, 60, 0.12);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 18px 32px rgba(35, 73, 60, 0.24);
+    }
+
+    .btn-primary:hover {
+      background-position: right center;
+    }
+
+    .btn-secondary:hover {
+      background: linear-gradient(135deg, rgba(35,73,60,0.08), rgba(184,243,240,0.2));
+      color: var(--dark-2);
+    }
+
+    .btn-animate {
+      animation: pulse-btn 3.5s ease-in-out infinite;
+    }
+
+    .animated-card,
+    .stat,
+    .panel,
+    .gallery-card,
+    .contact-item,
+    .info-item {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    .stat:hover,
+    .panel:hover,
+    .gallery-card:hover,
+    .contact-item:hover,
+    .info-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 35px rgba(35,73,60,0.18);
+    }
+
+    .panel:hover {
+      background: rgba(255,255,255,0.92);
+    }
+
+    .gallery-card:hover {
+      border-color: rgba(35,73,60,0.18);
+    }
+
+    .info-item:hover {
+      background: rgba(255,255,255,0.16);
+    }
+
+    .nav a {
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav a:hover {
+      transform: translateY(-2px);
+    }
+
+    .topbar {
+      opacity: 0;
+      animation: fadeDrop 0.9s ease forwards 0.3s;
+    }
+
+    @keyframes fadeDrop {
+      0% { opacity: 0; transform: translateY(-18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse-btn {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.01); }
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(35,73,60,0.1);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Profile card */
+    .profile-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(35,73,60,0.98), rgba(27,57,47,0.96));
+      color: white;
+      border-radius: 34px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 620px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateX(-8px) translateY(-4px);
+      box-shadow: 0 35px 55px rgba(0,0,0,0.3), 0 0 35px rgba(184,243,240,0.25);
+      filter: brightness(1.08);
+    }
+
+    .profile-card::before,
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(30px);
+      opacity: 0.35;
+    }
+
+    .profile-card::before {
+      width: 180px;
+      height: 180px;
+      background: var(--accent);
+      top: -30px;
+      right: -30px;
+    }
+
+    .profile-card::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(255,255,255,0.15);
+      bottom: -70px;
+      left: -50px;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      margin: 10px auto 18px;
+      border-radius: 50%;
+      padding: 10px;
+      background: linear-gradient(145deg, #ffffff, #dff9f7);
+      box-shadow: 0 18px 35px rgba(0,0,0,0.22);
+      z-index: 1;
+    }
+
+    .portrait {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid rgba(35,73,60,0.12);
+      display: block;
+      background: #fff;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+    }
+
+    .profile-name {
+      text-align: center;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 1;
+      position: relative;
+    }
+
+    .profile-role {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.85);
+      z-index: 1;
+      position: relative;
+    }
+
+    .info-strip {
+      margin-top: 24px;
+      display: grid;
+      gap: 12px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 12px 14px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(184,243,240,0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .info-item span {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.93);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.7;
+      margin-bottom: 34px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(35,73,60,0.12);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      color: var(--dark);
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .skill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid rgba(35,73,60,0.1);
+      color: var(--dark);
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 18px 18px 18px 22px;
+      background: white;
+      border: 1px solid rgba(35,73,60,0.1);
+      border-radius: 18px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 22px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dark);
+      box-shadow: 0 0 0 5px rgba(35,73,60,0.12);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    .timeline-item span {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.96rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid rgba(35,73,60,0.1);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(35,73,60,0.2);
+    }
+
+    .gallery-card .image-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(35,73,60,0.1), rgba(184,243,240,0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid rgba(35,73,60,0.14);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      outline: none;
+      background: rgba(255,255,255,0.9);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      border-color: rgba(35,73,60,0.35);
+      box-shadow: 0 0 0 4px rgba(184,243,240,0.5);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(35,73,60,0.1);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+
+    .contact-item span {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: rgba(27, 35, 33, 0.75);
+    }
+
+    .footer-note a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-note a:hover {
+      color: var(--dark-2);
+      text-decoration: underline;
+    }
+
+    /* floating shapes */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.6;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .shape.s1 {
+      width: 90px;
+      height: 90px;
+      background: rgba(184,243,240,0.7);
+      top: 110px;
+      left: 2%;
+    }
+
+    .shape.s2 {
+      width: 120px;
+      height: 120px;
+      background: rgba(35,73,60,0.12);
+      top: 70px;
+      right: 4%;
+      animation-delay: 1.2s;
+    }
+
+    .shape.s3 {
+      width: 60px;
+      height: 60px;
+      background: rgba(184,243,240,0.9);
+      bottom: 28%;
+      right: 12%;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px) scale(1) rotate(0deg); }
+      50% { transform: translateY(-18px) translateX(8px) scale(1.05) rotate(4deg); }
+    }
+
+    /* reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .slide-left.reveal {
+      transform: translateX(-35px) translateY(32px) scale(0.98);
+    }
+
+    .slide-right.reveal {
+      transform: translateX(35px) translateY(32px) scale(0.98);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .reveal.show.slide-left,
+    .reveal.show.slide-right {
+      transform: translateX(0) translateY(0) scale(1);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        min-height: auto;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        border-radius: 28px;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav {
+        gap: 12px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card.featured {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .gallery-card.featured .image-wrapper {
+        aspect-ratio: 4 / 3;
+        min-height: auto;
+        height: auto;
+      }
+
+      .gallery-card.featured .gallery-caption {
+        position: relative;
+        background: rgba(35,73,60,0.95);
+        padding: 12px 20px;
+        color: white;
+      }
+
+      .portrait-wrap {
+        width: 190px;
+        height: 190px;
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+              <div class="brand-badge">
+            <img src="assets/profile.jpg" alt="Brand badge">
+          </div>
+          <div>
+            <div>DEEPAK</div>
+            <small style="color:#5f6f6b;font-weight:600;">Portfolio Website</small>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <div class="hero-grid">
+        <div class="hero-left reveal slide-left">
+          <div class="tag"><span class="tag-dot"></span> Animated Portfolio UI</div>
+          <h1>Deepak Kumar Singh</h1>
+          <div class="typing" id="typing"></div>
+          <p class="lead">
+            A clean, modern, animated portfolio layout with a premium dark-green and mint theme,
+            designed for showcasing profile details, skills, education, experience, and image gallery
+            in a professional style.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-animate" href="#contact">Hire Me</a>
+            <a class="btn btn-secondary btn-animate" href="#work">View Gallery</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>8+ Years</strong>
+              <span>Experience</span>
+            </div>
+            <div class="stat">
+              <strong>Marketing</strong>
+              <span>Strategy & Growth</span>
+            </div>
+            <div class="stat">
+              <strong>India</strong>
+              <span>Profile Location</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal slide-right">
+          <div class="portrait-wrap">
+            <!-- Main character image loaded from assets -->
+            <img class="portrait" src="assets/profile.jpg" alt="Profile photo">
+          </div>
+          <div class="profile-name">Deepak<br>Kumar Singh</div>
+          <div class="profile-role">Marketing Professional | Business Development | Team Leadership</div>
+
+          <div class="info-strip">
+            <div class="info-item">
+              <div class="icon">☎</div>
+              <a href="tel:+917992390038" style="text-decoration: none; color: inherit;">+91 7992390038</a>
+            </div>
+            <div class="info-item">
+              <div class="icon">✉</div>
+              <a href="mailto:ds48801932@gmail.com" style="text-decoration: none; color: inherit;">ds48801932@gmail.com</a>
+            </div>
+            <div class="info-item">
+              <div class="icon">📍</div>
+              <span>Govind Chak, Saran, Chhapra, Bihar 841101</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="about" class="reveal">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">
+        Highly accomplished marketing professional with over [8] years of
+experience in developing and executing comprehensive marketing
+strategies. Adept at leading cross-functional teams, managing budgets,
+and leveraging market insights to drive business growth. Proven ability to
+identify emerging market trends and capitalize on opportunities to
+enhance brand positioning.
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Profile Summary</h3>
+          <p>
+            I help build brands, manage campaigns, and execute business growth plans with a focus on
+            planning, leadership, and strong communication. This section is perfect for your personal intro,
+            services, and main value proposition.
+          </p>
+          <div class="skills">
+            <div class="skill">Brand Management</div>
+            <div class="skill">Market Research</div>
+            <div class="skill">Team Leadership</div>
+            <div class="skill">Budget Management</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Personal Details</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>Father’s Name</strong>
+              <span>Rana Partap Singh</span>
+            </div>
+            <div class="timeline-item">
+              <strong>Date of Birth</strong>
+              <span>01/09/1986</span>
+            </div>
+            <div class="timeline-item">
+              <strong>Nationality</strong>
+              <span>Indian</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Key Skills</h2>
+      <p class="section-subtitle">
+        These skill chips are styled for a modern portfolio and can be animated or filtered later.
+      </p>
+
+      <div class="panel">
+        <div class="skills">
+          <div class="skill">Strategic Planning & Execution</div>
+          <div class="skill">Team Leadership & Development</div>
+          <div class="skill">Market Research & Analysis</div>
+          <div class="skill">Brand Management</div>
+          <div class="skill">Budget Management</div>
+          <div class="skill">Product Launches</div>
+          <div class="skill">Relationship Building</div>
+          <div class="skill">Motivation & Business Development</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <h2 class="section-title">Education</h2>
+      <p class="section-subtitle">
+        Your resume shows Matric, Intermediate, and B.A. details, so I turned them into a clean timeline.
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Education Timeline</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>Matric</strong>
+              <span>L.P.S High School, Sonpur — 45% marks under BSEB, Patna (2001)</span>
+            </div>
+            <div class="timeline-item">
+              <strong>Intermediate (Science)</strong>
+              <span>P.R College, 55% marks under BSEB, Patna (2003)</span>
+            </div>
+            <div class="timeline-item">
+              <strong>B.A. (Arts)</strong>
+              <span>P.R College, Sonpur — 63% marks under Jai Prakash University (2017)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Languages</h3>
+          <p>Fluent communication is highlighted in your resume and can fit well in a portfolio “About” section. :contentReference[oaicite:3]{index=3}</p>
+          <div class="skills" style="margin-top:18px;">
+            <div class="skill">Hindi</div>
+            <div class="skill">English</div>
+            <div class="skill">Bhojpuri</div>
+            <div class="skill">Maithili</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="reveal">
+      <h2 class="section-title">Work & Gallery</h2>
+      <p class="section-subtitle">
+        Eight Years Experience in Sakarni Plaster India Pvt Ltd in  bihar ,jharkhandand M.P.
+      </p>
+
+      <div class="panel">
+        <div class="gallery">
+          <div class="gallery-card">
+            <div class="image-wrapper">
+              <img src="assets/gallery-1.jpg" alt="Project 1">
+            </div>
+            <div class="gallery-caption">Marketing campaign showcase</div>
+          </div>
+          <div class="gallery-card">
+            <div class="image-wrapper">
+              <img src="assets/gallery-2.jpg" alt="Project 2">
+            </div>
+            <div class="gallery-caption">Business analytics display</div>
+          </div>
+          <div class="gallery-card">
+            <div class="image-wrapper">
+              <img src="assets/gallery-3.jpg" alt="Project 3">
+            </div>
+            <div class="gallery-caption">Team meeting and planning</div>
+          </div>
+          <div class="gallery-card">
+            <div class="image-wrapper">
+              <img src="assets/gallery-4.jpg" alt="Project 4">
+            </div>
+            <div class="gallery-caption">Brand presentation slide</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">
+        Add your real form backend later. This frontend version already looks clean and professional.
+      </p>
+
+      <div class="contact-box">
+        <div class="panel">
+          <h3>Send Message</h3>
+          <form>
+            <input type="text" placeholder="Your Name" />
+            <input type="email" placeholder="Your Email" />
+            <input type="text" placeholder="Subject" />
+            <textarea placeholder="Write your message..."></textarea>
+            <button type="button" class="btn btn-primary btn-animate">Submit Message</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Contact Info</h3>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="icon">☎</div>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+917992390038" style="text-decoration: none; color: inherit;"><span>+91 7992390038</span></a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon">✉</div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:ds48801932@gmail.com" style="text-decoration: none; color: inherit;"><span>ds48801932@gmail.com</span></a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon">📍</div>
+              <div>
+                <strong>Address</strong>
+                <span>Govind Chak, Saran, Chhapra, Bihar 841101</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Deepak Kumar Singh — Animated Portfolio Website
+    <div class="footer-note">
+      Website designed by Ashish — <a href="https://discord.gg/xuKhcQmBdg" target="_blank" rel="noreferrer noopener">Discord</a>
+    </div>
+  </footer>
+
+  <script>
+    // typing effect
+    const words = [
+      "Marketing Professional",
+      "Business Development",
+      "Team Leader",
+      "Animated Portfolio Website"
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let currentWord = "";
+    let isDeleting = false;
+    const typingEl = document.getElementById("typing");
+
+    function type() {
+      currentWord = words[wordIndex];
+
+      if (isDeleting) {
+        charIndex--;
+      } else {
+        charIndex++;
+      }
+
+      typingEl.textContent = currentWord.substring(0, charIndex) + "|";
+
+      let speed = isDeleting ? 40 : 70;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        speed = 1200;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 300;
+      }
+
+      setTimeout(type, speed);
+    }
+
+    type();
+
+    // reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
